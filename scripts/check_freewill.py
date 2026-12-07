@@ -213,8 +213,75 @@ def stage_scene():
         check(False, "loop stills rendered " + r.stderr[-300:])
 
 
+MP4 = "out/free-will-split-brain-4K.mp4"
+
+
+def stage_render():
+    f = path(MP4)
+    check(os.path.exists(f), MP4 + " rendered")
+    check(os.path.exists(path("docs/freewill-storyboard.jpg")), "docs/freewill-storyboard.jpg exists")
+    if not os.path.exists(f):
+        return
+    dur = float(re.search(r"export const DUR = ([0-9.]+)", open(path("src/freewill/timing.ts")).read()).group(1))
+    v = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                        "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", f], capture_output=True, text=True)
+    st = json.loads(v.stdout)["streams"][0]
+    check((st["width"], st["height"]) == (2160, 3840), f"2160x3840 ({st['width']}x{st['height']})")
+    check(st["r_frame_rate"] == "60/1", f"60/1 fps ({st['r_frame_rate']})")
+    check(int(st["nb_read_packets"]) == round(dur * 60), f"{round(dur * 60)} frames ({st['nb_read_packets']})")
+    a = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=duration", "-of", "json", f],
+                       capture_output=True, text=True)
+    ad = float(json.loads(a.stdout)["streams"][0]["duration"])
+    check(abs(ad - dur) <= 0.05, f"audio {ad:.3f} s within 0.05 of {dur}")
+    e = subprocess.run(["ffmpeg", "-nostats", "-i", f, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    i_ = float(re.findall(r"^\s+I:\s+(-?[0-9.]+) LUFS", e, re.M)[-1])
+    pk = float(re.findall(r"^\s+Peak:\s+(-?[0-9.]+) dBFS", e, re.M)[-1])
+    check(-21 <= i_ <= -17, f"loudness {i_} LUFS in -21..-17")
+    check(pk <= -1, f"true peak {pk} dBFS <= -1")
+    import numpy as np
+    def grey(sel):
+        raw = subprocess.run(["ffmpeg", "-v", "error"] + sel + ["-i", f, "-frames:v", "1", "-vf", "scale=270:480,format=gray",
+                                                          "-f", "rawvideo", "-"], capture_output=True).stdout
+        return np.frombuffer(raw, np.uint8).astype(np.float32)
+    first, last = grey([]), grey(["-sseof", "-0.02"])
+    d = float(np.abs(first - last).mean()) if first.size == last.size == 270 * 480 else 999
+    check(d <= 1.5, f"last video frame matches frame 0 (mean diff {d:.2f})")
+
+
+def stage_package():
+    th = open(path("src/thumbs/Thumbs.tsx")).read()
+    check("export const FreeWillThumb" in th and "FREE WILL" in th and "ISN'T REAL?" in th, "FreeWillThumb with the hook words")
+    check('<Still id="FreeWillThumb"' in open(path("src/Root.tsx")).read(), "FreeWillThumb registered as a Still")
+    jpg = path("thumbnails/free-will-split-brain-thumbnail.jpg")
+    if os.path.exists(jpg):
+        from PIL import Image
+        check(Image.open(jpg).size == (1080, 1920), "thumbnail is 1080x1920")
+    else:
+        check(False, "thumbnails/free-will-split-brain-thumbnail.jpg exists")
+    up = open(path("publish/upload-details.md")).read()
+    m = re.search(r"## Free will 1: The split brain(.*?)(\n## |\Z)", up, re.S)
+    check(m is not None, "upload details has a 'Free will 1: The split brain' section")
+    if m:
+        sec = m.group(1)
+        check("out/free-will-split-brain-4K.mp4" in sec and "thumbnails/free-will-split-brain-thumbnail.jpg" in sec, "section names the file and thumbnail")
+        t = re.search(r"\*\*Title\*\*\s*```\s*(.+?)\s*```", sec, re.S)
+        title = t.group(1) if t else ""
+        check(bool(title) and not re.search(r"proof|proves|science says", title, re.I), f"title present and free of proof/proves/science says ({title!r})")
+        check("Gazzaniga" in sec and "#shorts" in sec and "**Tags**" in sec, "description has sources, hashtags and tags")
+    rd = open(path("README.md")).read()
+    check("FreeWillShort out/free-will-split-brain-4K.mp4" in rd and "FreeWillThumb" in rd, "README has the render and still commands")
+    check("docs/freewill-storyboard.jpg" in rd and "free-will-split-brain-thumbnail.jpg" in rd, "README lists the Short with storyboard and thumbnail")
+    check(re.search(r"health or medicine", rd) is not None and "Did you know" in rd and "foil" in rd, "README house style covers contrarian Shorts")
+    check(re.search(r"\| Pisa \| Free will", rd) is not None, "README cost table has a Free will column")
+    r = subprocess.run(["npx", "tsc", "--noEmit"], cwd=ROOT, capture_output=True, text=True)
+    check(r.returncode == 0, "tsc --noEmit clean " + r.stdout[-300:])
+    r = subprocess.run(["git", "ls-files", "out"], cwd=ROOT, capture_output=True, text=True)
+    check(r.stdout.strip() == "", "no out/ files tracked")
+
+
 STAGES = {"setup": stage_setup, "factcheck": stage_factcheck, "voice": stage_voice, "pictures": stage_pictures,
-          "sprites": stage_sprites, "beats": stage_beats, "scene": stage_scene}
+          "sprites": stage_sprites, "beats": stage_beats, "scene": stage_scene, "render": stage_render,
+          "package": stage_package}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in STAGES:
