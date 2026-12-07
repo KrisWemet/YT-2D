@@ -34,7 +34,25 @@ def stage_setup():
     check(r.returncode == 0 and not r.stdout.strip(), "tsc --noEmit clean")
 
 
-STAGES = {"setup": stage_setup}
+def stage_factcheck():
+    fc, vo = path("images/freewill/fact-check.md"), path("images/freewill/vo_text.txt")
+    check(os.path.exists(fc), "fact-check.md exists")
+    check(os.path.exists(vo), "vo_text.txt exists")
+    if not (os.path.exists(fc) and os.path.exists(vo)):
+        return
+    text = open(vo).read()
+    n = len(text.split())
+    check(125 <= n <= 140, f"narration is 125-140 words ({n})")
+    check(not re.search(r"[\u2460-\u2473]|\(|opens|closes", text), "no loop markers in narration")
+    check("chicken shed" in text and "shovel" in text, "patient quote present")
+    check("Did you know" not in text, "hook is on screen only, not voiced")
+    f = open(fc).read().lower()
+    for k in ["left hemisphere", "right hemisphere", "left hand", "right hand", "chicken claw", "snow",
+              "http", "interpreter", "change"]:
+        check(k in f, f"fact-check mentions '{k}'")
+
+
+STAGES = {"setup": stage_setup, "factcheck": stage_factcheck}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in STAGES:
