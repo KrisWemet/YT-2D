@@ -116,6 +116,37 @@ leaning tower of pisa, pisa earthquake, why the leaning tower of pisa doesn't fa
 
 ---
 
+## Free will 1: The split brain
+
+**File:** `out/free-will-split-brain-4K.mp4` · **Thumbnail:** `thumbnails/free-will-split-brain-thumbnail.jpg`
+
+**Title**
+```
+What Happens When You Split a Brain in Two?
+```
+
+Runner-up for an A/B test: `Why You Don't Actually Have Free Will` (vidIQ scores 96 and 95).
+
+**Description**
+```
+Doctors cut the connection between the two halves of a patient's brain to treat his epilepsy. Then Michael Gazzaniga's team showed each half a different picture: a chicken claw to the half that can talk, and a snowy scene to the half that can't. One hand picked a chicken, the other a snow shovel. Asked why the shovel, the talking half had never seen the snow, so it made up a reason on the spot and believed it: "you need a shovel to clean out the chicken shed." Gazzaniga calls this the brain's "interpreter", and thinks we all do it all day long. So, is free will real?
+
+Sources:
+• Gazzaniga 1998, "The Split Brain Revisited", Scientific American: https://www.scientificamerican.com/article/the-split-brain-revisited/
+• NPR 2017, "The Roots Of Consciousness: We're Of Two Minds": https://www.npr.org/sections/health-shots/2017/06/15/532920899/the-roots-of-consciousness-were-of-two-minds
+• Gazzaniga 2011, Who's in Charge? Free Will and the Science of the Brain
+• Corpus callosotomy (the operation), Cleveland Clinic: https://my.clevelandclinic.org/health/treatments/11546-corpus-callosotomy
+
+#shorts #science #psychology #brain #freewill
+```
+
+**Tags**
+```
+split brain experiment, free will, is free will real, split brain, gazzaniga, left brain interpreter, confabulation, neuroscience, psychology facts, brain facts, science facts, animated facts
+```
+
+---
+
 ## Settings for all of them
 
 - **Audience:** No, it's not made for kids. Marking it "made for kids" turns off comments and personalized ads, which hurts monetization.

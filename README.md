@@ -14,30 +14,35 @@ The aim is a repeatable recipe. Every episode uses the same round-headed scienti
 
 <table>
   <tr>
-    <td align="center" width="25%">
+    <td align="center" width="20%">
       <img src="thumbnails/pigeon-head-bob-thumbnail.jpg" width="180" alt="Thumbnail: a wide-eyed pigeon walking on a treadmill under the words IT'S NOT BALANCE"><br>
       <b>Why Pigeons Bob Their Heads (It's Not What You Think)</b><br>
       24.9 s · <code>PigeonShort</code>
     </td>
-    <td align="center" width="25%">
+    <td align="center" width="20%">
       <img src="thumbnails/hurricane-nuke-thumbnail.jpg" width="180" alt="Thumbnail: a smug hurricane above the words JUST NUKE IT? and a grinning scientist holding a lit bomb"><br>
       <b>Why Don't We Just Nuke a Hurricane?</b><br>
       20.6 s · <code>HurricaneShort</code>
     </td>
-    <td align="center" width="25%">
+    <td align="center" width="20%">
       <img src="thumbnails/tickle-thumbnail.jpg" width="180" alt="Thumbnail: the scientist laughing hard while a robot arm tickles him with a feather, under the words IT TAKES A ROBOT"><br>
       <b>You Can Tickle Yourself (You Just Need a Robot)</b><br>
       19.0 s · <code>TickleShort</code>
     </td>
-    <td align="center" width="25%">
+    <td align="center" width="20%">
       <img src="thumbnails/pisa-thumbnail.jpg" width="180" alt="Thumbnail: the bored-looking Leaning Tower of Pisa beside the panicking scientist during an earthquake, under the words 4 QUAKES NO DAMAGE"><br>
       <b>Why the Leaning Tower of Pisa Survives Earthquakes</b><br>
       22.8 s · <code>PisaShort</code>
     </td>
+    <td align="center" width="20%">
+      <img src="thumbnails/free-will-split-brain-thumbnail.jpg" width="180" alt="Thumbnail: the smug red-capped guy holding a snow shovel, with a pink brain split in two over his head, under the words DID YOU KNOW FREE WILL ISN'T REAL?"><br>
+      <b>What Happens When You Split a Brain in Two?</b><br>
+      47.6 s · <code>FreeWillShort</code>
+    </td>
   </tr>
 </table>
 
-All four are rendered at 2160×3840 (4K vertical) and 60 fps, with the voice and sound effects mixed in. The MP4 files aren't stored in git; the commands under [Running it](#running-it) render them again.
+All five are rendered at 2160×3840 (4K vertical) and 60 fps, with the voice and sound effects mixed in. The MP4 files aren't stored in git; the commands under [Running it](#running-it) render them again.
 
 ### 1. Why pigeons bob their heads
 
@@ -107,6 +112,24 @@ The pigeon is a puppet. Its head, neck and body are cut from one AI picture, and
 
 **Sources:** [University of Bristol, 2018](https://www.bristol.ac.uk/news/2018/may/tower-of-pisa.html), on the study led by Roma Tre University. It says the 58-metre tower has survived "undamaged, at least four strong earthquakes … since 1280". Its height and stiffness, together with the soft soil, change how it vibrates "in such a way that the Tower does not resonate with earthquake ground motion". The results were presented at the 16th European Conference on Earthquake Engineering.
 
+### 5. Did you know free will isn't real? (the split brain)
+
+The first of a contrarian series (all three scripts are in [`docs/free-will-series.md`](docs/free-will-series.md)). The facts are true; only the conclusion picks a side.
+
+![Four frames from the free will Short: the brain halves jolting apart over the smug guy with his snow shovel; his hands on the chicken card and the shovel card, with the right half of the brain glowing for the shovel; the speech bubble with shovel and chicken shed and his sign CHICKEN SHED. OBVIOUSLY.; the opening frame again with DID YOU KNOW FREE WILL ISN'T REAL?](docs/freewill-storyboard.jpg)
+
+> Doctors once split a patient's brain in two, and he started making things up without knowing it. It was to treat his seizures. But the strange part came after. Scientists showed each half of his brain a different picture: a chicken claw, and a snowy scene. Then he pointed to matching cards. One hand picked a chicken. The other, a snow shovel. But only one half could talk, and it never saw the snow. So they asked: why the shovel? You'd think he'd say "I don't know." He didn't. "Oh, the chicken claw goes with the chicken, and you need a shovel to clean out the chicken shed." He made up a reason, and believed it. Some scientists think your brain does this all day. It acts first, then invents the reason. So be honest. Why did you keep watching?
+
+**The story:**
+1. It opens on the claim. A smug guy in a red cap (Joe, the silent foil who holds the everyday belief) sits with a snow shovel under a brain split in two, and "DID YOU KNOW / FREE WILL / ISN'T REAL?" sits on top. On "split" the halves jolt apart; his placard says "I KNOW WHAT I'M DOING".
+2. Three loops are open by 9 s: what is he making up, what strange part, and (soon) why the shovel? The scientist walks in, lightning crackles round the brain for the seizures, then fizzles.
+3. A whip pan to the experiment. Seen from behind, Joe faces a monitor: the chicken claw on the right, the snowy house on the left, and each arrow crosses to the opposite half of the brain. His hands slap the matching cards and the halves glow in turn.
+4. A mouth grows on the left half, the only one that talks, and its bubble shows the snow crossed out. The scientist asks why the shovel; a big red "?" pops.
+5. "You'd think he'd say I don't know": Joe turns round with a sign that says exactly that, and it's crumpled and thrown away. The talking half gives the quote in a bubble (claw → chicken, shovel → shed), and the sign reads "CHICKEN SHED. OBVIOUSLY." The half scribbles a REASON card that lands in his hand.
+6. The turn to the viewer: a bag of chips drops into his hand, the sign says "I WAS HUNGRY", the scientist raises an eyebrow at the camera, and on "Why did you keep watching?" the sign says "BECAUSE I WANTED TO". A whip pan back lands on the first frame.
+
+**Sources:** Gazzaniga, ["The Split Brain Revisited"](https://www.scientificamerican.com/article/the-split-brain-revisited/), *Scientific American*, 1998, for the experiment and the patient's words; NPR, ["The Roots Of Consciousness: We're Of Two Minds"](https://www.npr.org/sections/health-shots/2017/06/15/532920899/the-roots-of-consciousness-were-of-two-minds), 2017, where Gazzaniga describes the "interpreter" that explains our actions after the fact; Cleveland Clinic on [corpus callosotomy](https://my.clevelandclinic.org/health/treatments/11546-corpus-callosotomy), the operation. "Some scientists think" marks the interpreter as Gazzaniga's theory. The full claim-by-claim check is in [`images/freewill/fact-check.md`](images/freewill/fact-check.md).
+
 ## The house style
 
 - **Format:** vertical 9:16, 20–25 seconds. The voice sets the length.
@@ -123,6 +146,12 @@ The pigeon is a puppet. Its head, neck and body are cut from one AI picture, and
   - anticipation and follow-through, and real projectile physics
   - breathing, small impact shakes and faces on objects
 - **Sound:** effects on their own layer under the voice.
+- **Contrarian Shorts** (the free will series) bend a few of these rules on purpose:
+  - they run about 45 s, so the story has room for several loops;
+  - "Did you know" is allowed, but only as on-screen hook text;
+  - a new loop always opens before the last one closes;
+  - a silent foil (Joe, in the red cap) carries the belief the Short argues against, with signs drawn in code;
+  - the facts stay true and only the conclusion takes a side, and they're never contrarian on health or medicine.
 
 ## How a Short is made
 
@@ -134,7 +163,7 @@ The pigeon is a puppet. Its head, neck and body are cut from one AI picture, and
 | 4. Beat sheet | Lists what's on screen and which sound plays for every line, timed to the word. | `images/*/beats.md` |
 | 5. Pictures | GPT Image 2.5 draws each pose and prop on a flat key colour. Earlier pictures are used as references to keep the characters and style consistent. | `images/*/prompts.md`, `images/*/raw/` |
 | 6. Cut-outs | The background is keyed out to transparency and the outline edges are cleaned. Each sprite is then measured (feet, head, eye, the bomb's fuse…) so code can line it up. | `key.py`, `prep_*.py` → `src/*/sprites.ts` |
-| 7. Animation | Remotion compositions draw the camera, layers, poses, physics and effects in code. | `src/pigeon/`, `src/hurricane/`, `src/tickle/`, `src/pisa/` |
+| 7. Animation | Remotion compositions draw the camera, layers, poses, physics and effects in code. | `src/pigeon/`, `src/hurricane/`, `src/tickle/`, `src/pisa/`, `src/freewill/` |
 | 8. Sound | Sound effects are synthesized in Python and mixed on their own layer. | `sfx.py`, `src/*/Sfx.tsx` |
 | 9. QA | Three checks: stills and contact sheets; a scan for sudden jumps between frames; a check of size, frame rate, length and loudness. | `scripts/` |
 | 10. Render | The 1080×1920 compositions are rendered at 2× scale, giving 2160×3840 at 60 fps. | `npx remotion render` |
@@ -144,11 +173,12 @@ The pigeon is a puppet. Its head, neck and body are cut from one AI picture, and
 
 ```
 src/
-  Root.tsx        registers the videos, thumbnails and channel art (PigeonShort, HurricaneShort, TickleShort, PisaShort, the four thumbnails, ChannelBanner, ChannelPicture)
+  Root.tsx        registers the videos, thumbnails and channel art (PigeonShort, HurricaneShort, TickleShort, PisaShort, FreeWillShort, the five thumbnails, ChannelBanner, ChannelPicture)
   pigeon/         pigeon Short: shots (Street, Lab, Close, CamGuy), pigeon rig and walk, effects, sound mix, beat times
   hurricane/      hurricane Short: one continuous 2.5D shot, sound mix, beat times
   tickle/         tickle Short: one lab set, brain bubble, robot, tickle-meter, sound cues, beat times
   pisa/           Pisa Short: one shot of the tower over a soil cross-section, quake model, metronomes, sound cues
+  freewill/       free will Short: the opening, the split-brain experiment and Joe's signs (fitted with Luckiest Guy metrics), sound cues, word times
   thumbs/         thumbnails, rendered as Remotion stills
   channel/        channel banner and picture, rendered as Remotion stills
 public/           everything the videos load: cut-out sprites, voice-overs, sound effects, thumbnail font
@@ -157,6 +187,7 @@ images/
   hurricane/      the same for the hurricane Short
   tickle/         the same for the tickle Short
   pisa/           the same for the Pisa Short (+ sfx.py for the rumble and creak)
+  freewill/       the same for the free will Short, plus the fact check and its own sfx.py, split_cards.py, clean_holes.py and fontmetrics.py
 scripts/          QA tools (stills, contact sheets, pop scan, verify) and the README storyboard maker
 thumbnails/       final thumbnails, ready to upload (1080×1920 JPG)
 publish/          what goes on YouTube: upload details, channel banner and picture, channel text
@@ -179,10 +210,12 @@ npx remotion render src/index.ts PigeonShort out/pigeon-head-bob-4K.mp4 --scale=
 npx remotion render src/index.ts HurricaneShort out/hurricane-nuke-4K.mp4 --scale=2 --crf=16 --pixel-format=yuv420p
 npx remotion render src/index.ts TickleShort out/tickle-self-4K.mp4 --scale=2 --crf=16 --pixel-format=yuv420p
 npx remotion render src/index.ts PisaShort out/pisa-earthquake-4K.mp4 --scale=2 --crf=16 --pixel-format=yuv420p
+npx remotion render src/index.ts FreeWillShort out/free-will-split-brain-4K.mp4 --scale=2 --crf=16 --pixel-format=yuv420p
 npx remotion still src/index.ts PigeonThumb out/pigeon-thumbnail.png
 npx remotion still src/index.ts HurricaneThumb out/hurricane-thumbnail.png
 npx remotion still src/index.ts TickleThumb out/tickle-thumbnail.png
 npx remotion still src/index.ts PisaThumb out/pisa-thumbnail.png
+npx remotion still src/index.ts FreeWillThumb out/free-will-thumb.png
 npx remotion still src/index.ts ChannelBanner publish/channel-banner.png
 npx remotion still src/index.ts ChannelPicture publish/channel-picture.png
 ```
@@ -200,7 +233,7 @@ python3 scripts/storyboard.py out/hurricane-nuke-4K.mp4 docs/hurricane-storyboar
 
 ### Remaking assets
 
-These scripts live in `images/pigeon/scripts/`, with the hurricane's own `prep.py`, `sfx.py` and `storm_bed.py` in `images/hurricane/`, the tickle Short's `prep.py` in `images/tickle/`, and the Pisa Short's `prep.py` and `sfx.py` in `images/pisa/`. Each script's usage is in its first lines.
+These scripts live in `images/pigeon/scripts/`, with the hurricane's own `prep.py`, `sfx.py` and `storm_bed.py` in `images/hurricane/`, the tickle Short's `prep.py` in `images/tickle/`, the Pisa Short's `prep.py` and `sfx.py` in `images/pisa/`, and the free will Short's `prep.py`, `sfx.py`, `split_cards.py` (cuts one picture of four cards into four sprites), `clean_holes.py` (clears leftover key colour) and `fontmetrics.py` (writes the font widths the signs are fitted with) in `images/freewill/`. Each script's usage is in its first lines.
 
 | Script | What it does |
 |---|---|
@@ -228,12 +261,13 @@ Remotion is free for individuals and small teams; larger companies need a compan
 
 ## What the Shorts cost
 
-| | Pigeon | Hurricane | Tickle | Pisa |
-|---|---|---|---|---|
-| Pictures (Kie.ai, 10 credits each) | 10 pictures, 100 credits | 7 pictures, 70 credits | 6 pictures, 60 credits | 2 pictures, 20 credits |
-| Generated sounds (Kie.ai) | 7.5 credits | 2.5 credits (the storm sound never arrived, so it was synthesized instead) | none (reused the earlier sound effects) | none (rumble and creak synthesized) |
-| Voice-over (vidIQ) | 14 credits | 14 credits | 28 credits (re-cut with a new hook) | 28 credits (re-cut with a new hook) |
-| Title ideas (vidIQ) | 5 credits | 5 credits | 5 credits | 5 credits |
+| | Pigeon | Hurricane | Tickle | Pisa | Free will |
+|---|---|---|---|---|---|
+| Pictures (Kie.ai, 10 credits each) | 10 pictures, 100 credits | 7 pictures, 70 credits | 6 pictures, 60 credits | 2 pictures, 20 credits | 10 pictures, 100 credits |
+| Generated sounds (Kie.ai) | 7.5 credits | 2.5 credits (the storm sound never arrived, so it was synthesized instead) | none (reused the earlier sound effects) | none (rumble and creak synthesized) | none (unzip, sting, crumple, scribble and cluck synthesized) |
+| Voice-over (vidIQ) | 14 credits | 14 credits | 28 credits (re-cut with a new hook) | 28 credits (re-cut with a new hook) | 28 credits (140 words) |
+| Title ideas (vidIQ) | 5 credits | 5 credits | 5 credits | 5 credits | 5 credits, plus 15 for three title scores |
+| Research (vidIQ outliers and transcripts) | not recorded | not recorded | not recorded | not recorded | 95 credits, shared by the three free will scripts |
 
 ## Next ideas
 

@@ -8,6 +8,7 @@ import {H} from '../hurricane/sprites';
 import {HUR, Hurricane, Sparks} from '../hurricane/Scene';
 import {K} from '../tickle/sprites';
 import {PisaWorld} from '../pisa/Scene';
+import {K as FW} from '../freewill/sprites';
 
 export const FONT = 'Luckiest Guy';
 export const useFont = () => {
@@ -197,6 +198,56 @@ export const PisaThumb: React.FC = () => {
         ))}
       </svg>
       <Headline y={60} tilt={-3} lines={[{text: '4 QUAKES', size: 185, color: '#ffffff'}, {text: 'NO DAMAGE', size: 172, color: '#ffd84a'}]} />
+    </AbsoluteFill>
+  );
+};
+
+// ------------------------------------------------------------------ did you know free will isn't real? (free will Short 1)
+export const FreeWillThumb: React.FC = () => {
+  useFont();
+  const j = FW.j_shovel;
+  const js = 172 / j.head[2];
+  const feet = {x: 620, y: 1870};
+  const head = {x: feet.x + (j.head[0] - j.feet[0]) * js, y: feet.y + (j.head[1] - j.feet[1]) * js};
+  const b = FW.brain_top;
+  const bh = 310;
+  const bs = bh / b.h;
+  const bc = {x: head.x + 10, y: head.y - j.head[2] * js - 62 - bh / 2}; // clear of the cap
+  const gap = 64;
+  const half = (left: boolean) => (
+    <div
+      key={String(left)}
+      style={{position: 'absolute', left: left ? bc.x - gap / 2 - b.mid * bs : bc.x + gap / 2, top: bc.y - bh / 2, width: (left ? b.mid : b.w - b.mid) * bs, height: bh, overflow: 'hidden'}}
+    >
+      <Pic file={b.file} w={b.w * bs} h={bh} ax={left ? 0 : b.mid * bs} ay={0} />
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{background: '#6c4bd8', overflow: 'hidden'}}>
+      <AbsoluteFill style={{background: `repeating-conic-gradient(from 0deg at ${(bc.x / 1080) * 100}% ${(bc.y / 1920) * 100}%, #7e5ff0 0deg 9deg, #6544cf 9deg 18deg)`}} />
+      <AbsoluteFill style={{background: `radial-gradient(closest-side at ${(bc.x / 1080) * 100}% ${(bc.y / 1920) * 100}%, rgba(255,255,255,0.55), rgba(255,255,255,0) 70%)`}} />
+      <div style={{position: 'absolute', left: 0, top: 1800, width: 1080, height: 200, background: '#e6d3b6', borderTop: `8px solid ${INK}`}} />
+      <Pos x={feet.x} y={feet.y} s={js}>
+        <Pic file={j.file} w={j.w} h={j.h} ax={j.feet[0]} ay={j.feet[1]} />
+      </Pos>
+      {half(true)}
+      {half(false)}
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+        <line x1={bc.x} y1={bc.y - bh / 2 - 16} x2={bc.x} y2={bc.y + bh / 2 + 16} stroke="#ff5a4a" strokeWidth={12} strokeDasharray="26 18" strokeLinecap="round" />
+        {[[-1, -0.25], [1, -0.3], [-1, 0.3], [1, 0.25]].map(([d, v], i) => {
+          const x = bc.x + d * (b.w * bs * 0.5 + gap / 2 + 40), y = bc.y + v * bh;
+          return <path key={i} d={`M${x} ${y - 34}l${18 * d} 22l${-22 * d} 8l${22 * d} 30`} fill="none" stroke={INK} strokeWidth={11} strokeLinecap="round" strokeLinejoin="round" />;
+        })}
+      </svg>
+      <Headline
+        y={64}
+        tilt={-3}
+        lines={[
+          {text: 'DID YOU KNOW', size: 112, color: '#ffffff'},
+          {text: 'FREE WILL', size: 196, color: '#ffd84a'},
+          {text: "ISN'T REAL?", size: 168, color: '#ff5a4a'},
+        ]}
+      />
     </AbsoluteFill>
   );
 };

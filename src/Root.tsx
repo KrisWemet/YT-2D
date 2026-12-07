@@ -4,7 +4,7 @@ import {RigTest} from './pigeon/RigTest';
 import {PigeonShort} from './pigeon/Short';
 import {DUR, FPS} from './pigeon/timing';
 import {HurricaneShort} from './hurricane/Short';
-import {HurricaneThumb, PigeonThumb, PisaThumb, TickleThumb} from './thumbs/Thumbs';
+import {FreeWillThumb, HurricaneThumb, PigeonThumb, PisaThumb, TickleThumb} from './thumbs/Thumbs';
 import {DUR as HDUR} from './hurricane/timing';
 import {ChannelBanner, ChannelPicture} from './channel/Channel';
 import {TickleShort} from './tickle/Short';
@@ -25,6 +25,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="HurricaneThumb" component={HurricaneThumb} width={1080} height={1920} />
     <Still id="TickleThumb" component={TickleThumb} width={1080} height={1920} />
     <Still id="PisaThumb" component={PisaThumb} width={1080} height={1920} />
+    <Still id="FreeWillThumb" component={FreeWillThumb} width={1080} height={1920} />
     <Still id="ChannelBanner" component={ChannelBanner} width={2560} height={1440} />
     <Still id="ChannelPicture" component={ChannelPicture} width={800} height={800} />
     <Composition id="RigTest" component={RigTest} durationInFrames={1} fps={60} width={1080} height={1920} />
