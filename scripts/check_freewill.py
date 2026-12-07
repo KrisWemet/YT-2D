@@ -75,7 +75,42 @@ def stage_voice():
     check(not real, f"words match the script in order (diffs: {real})")
 
 
-STAGES = {"setup": stage_setup, "factcheck": stage_factcheck, "voice": stage_voice}
+SPRITES = ["j_shovel", "j_desk", "j_slap", "j_explain", "g_lean", "brain_top", "screen",
+           "card_chickenfoot", "card_snow", "card_chicken", "card_shovel", "shed", "snack"]
+JOE_LOOK = ("a tall simple white guy with a big round head, a small soft body, noodle arms with simple "
+            "four-finger hands and short legs with rounded feet, flat white fill, small solid black oval eyes, "
+            "simple curved black eyebrows, no nose, no hair, wearing a bright red baseball cap facing forward "
+            "and a plain mustard-yellow T-shirt and blue jeans; no glasses, no lab coat")
+
+
+def stage_pictures():
+    import numpy as np
+    from PIL import Image
+    pm = path("images/freewill/prompts.md")
+    check(os.path.exists(pm), "prompts.md exists")
+    if os.path.exists(pm):
+        txt = open(pm).read()
+        for j in ["j_shovel", "j_desk", "j_slap", "j_explain"]:
+            m = re.search(r"## " + j + r" .*?```\n(.*?)```", txt, re.S)
+            check(bool(m) and JOE_LOOK in m.group(1), f"{j} prompt has Joe's look word for word")
+        check("credits" in txt.lower(), "prompts.md notes the credits used")
+    key = np.array([0x9B, 0xCF, 0xFD], np.float32)
+    for name in SPRITES:
+        f = path(f"images/freewill/keyed/{name}.png")
+        if not os.path.exists(f):
+            check(False, f"keyed/{name}.png exists")
+            continue
+        a = np.asarray(Image.open(f).convert("RGBA")).astype(np.float32)
+        al = a[..., 3]
+        border = np.concatenate([al[0], al[-1], al[:, 0], al[:, -1]])
+        check(border.max() == 0, f"{name}: transparent border")
+        solid = al > 128
+        near = np.sqrt(((a[..., :3] - key) ** 2).sum(2)) < 40
+        frac = (near & solid).sum() / max(solid.sum(), 1)
+        check(frac < 0.002 or name == "screen", f"{name}: key-colour fringe {frac:.4%} < 0.2%")
+
+
+STAGES = {"setup": stage_setup, "factcheck": stage_factcheck, "voice": stage_voice, "pictures": stage_pictures}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in STAGES:

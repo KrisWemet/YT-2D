@@ -2,7 +2,7 @@
 """Tiny Kie.ai client: create a market task, poll it, download the results.
 
 usage:
-  kie.py image NAME ASPECT RES PROMPT_FILE [ref1.png ref2.png ...]   (GPT Image 2.5 Flare)
+  kie.py image NAME ASPECT RES PROMPT_FILE [ref1.png|https://... ...]   (GPT Image 2.5 Flare)
   kie.py tts OUT.mp3 TEXT_FILE VOICE_ID
   kie.py raw MODEL INPUT_JSON_FILE OUT_PREFIX
 The API key is read from $KIE_API_KEY and never printed.
@@ -71,7 +71,8 @@ if __name__ == "__main__":
         inp = {"prompt": prompt, "aspect_ratio": aspect, "resolution": res}
         model = "gpt-image-2-5-flare-text-to-image"
         if refs:
-            inp["input_urls"] = [upload(r) for r in refs]
+            # a ref that is already a public https URL is passed through; local files are uploaded
+            inp["input_urls"] = [r if r.startswith("https://") else upload(r) for r in refs]
             model = "gpt-image-2-5-flare-image-to-image"
         d = run(model, inp)
         urls = json.loads(d["resultJson"])["resultUrls"]

@@ -1,0 +1,15 @@
+{
+ "taskId": "5243b3b0c21b221467d3c9b59f57a78c",
+ "costTime": 16,
+ "_elapsed": 20.4,
+ "model": "gpt-image-2-5-flare-image-to-image",
+ "aspect": "3:2",
+ "res": "2K",
+ "refs": [
+  "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/d84d1f4a-d897-4bbf-88e7-bcd54eb7a1b3.png"
+ ],
+ "urls": [
+  "https://tempfile.aiquickdraw.com/models/gpt-image-2.5/e016a482-4b2c-4e31-a1d8-5bdd1a451b11.png"
+ ],
+ "credits": 10.0
+}
