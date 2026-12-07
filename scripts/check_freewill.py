@@ -52,7 +52,30 @@ def stage_factcheck():
         check(k in f, f"fact-check mentions '{k}'")
 
 
-STAGES = {"setup": stage_setup, "factcheck": stage_factcheck}
+def norm(t):
+    return [w for w in re.sub(r"[^a-z0-9' ]", " ", t.lower().replace("\u2019", "'")).split() if w]
+
+
+def stage_voice():
+    for f in ["public/freewill/vo/take1_raw.mp3", "public/freewill/vo/take1.mp3", "images/freewill/words.json"]:
+        check(os.path.exists(path(f)), f"{f} exists")
+    if not os.path.exists(path("images/freewill/words.json")):
+        return
+    w = json.load(open(path("images/freewill/words.json")))
+    check(40 <= w["duration"] <= 50, f"duration 40-50 s ({w['duration']:.2f})")
+    early = [p for p in w["pauses"] if p["s"] < 6 and p["e"] - p["s"] > 0.32]
+    check(not early, f"no pause over 0.32 s before 6 s ({early})")
+    heard = norm(" ".join(x["w"] for x in w["words"]))
+    want = norm(open(path("images/freewill/vo_text.txt")).read())
+    import difflib
+    sm = difflib.SequenceMatcher(None, want, heard)
+    bad = [(want[a:b], heard[c:d]) for op, a, b, c, d in sm.get_opcodes() if op != "equal"]
+    ok_words = {"seizures", "chicken", "shovel", "claw"}
+    real = [x for x in bad if not (set(x[0]) <= ok_words and len(x[0]) == len(x[1]))]
+    check(not real, f"words match the script in order (diffs: {real})")
+
+
+STAGES = {"setup": stage_setup, "factcheck": stage_factcheck, "voice": stage_voice}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in STAGES:
