@@ -1,0 +1,145 @@
+{
+ "j_shovel": {
+  "w": 1021.0,
+  "h": 1591.0,
+  "head": [
+   303.0,
+   381.0,
+   281.81
+  ],
+  "feet": [
+   601.5,
+   1578.0
+  ],
+  "shovel": [
+   633.0,
+   1146.0,
+   1000.0,
+   1562.0
+  ],
+  "file": "freewill/j_shovel.png"
+ },
+ "j_desk": {
+  "w": 665.0,
+  "h": 1417.0,
+  "head": [
+   262.0,
+   346.0,
+   249.05
+  ],
+  "feet": [
+   340.5,
+   1404.0
+  ],
+  "file": "freewill/j_desk.png"
+ },
+ "j_slap": {
+  "w": 933.0,
+  "h": 1465.0,
+  "head": [
+   429.0,
+   319.0,
+   241.2
+  ],
+  "feet": [
+   460.0,
+   1452.0
+  ],
+  "handL": [
+   57.0,
+   881.0
+  ],
+  "handR": [
+   874.0,
+   910.0
+  ],
+  "file": "freewill/j_slap.png"
+ },
+ "j_explain": {
+  "w": 1263.0,
+  "h": 1803.0,
+  "head": [
+   464.0,
+   652.0,
+   250.36
+  ],
+  "feet": [
+   545.5,
+   1790.0
+  ],
+  "sign": [
+   635.0,
+   21.0,
+   1242.0,
+   387.0
+  ],
+  "file": "freewill/j_explain.png"
+ },
+ "g_lean": {
+  "w": 715.0,
+  "h": 1513.0,
+  "head": [
+   409.0,
+   298.0,
+   272.76
+  ],
+  "feet": [
+   247.0,
+   1500.0
+  ],
+  "file": "freewill/g_lean.png"
+ },
+ "brain_top": {
+  "w": 1013.0,
+  "h": 1424.0,
+  "mid": 516.0,
+  "file": "freewill/brain_top.png"
+ },
+ "screen": {
+  "w": 1349.0,
+  "h": 1185.0,
+  "left": [
+   111.0,
+   108.0,
+   642.0,
+   844.0
+  ],
+  "right": [
+   707.0,
+   108.0,
+   1239.0,
+   844.0
+  ],
+  "file": "freewill/screen.png"
+ },
+ "card_chickenfoot": {
+  "w": 470.0,
+  "h": 714.0,
+  "file": "freewill/card_chickenfoot.png"
+ },
+ "card_snow": {
+  "w": 470.0,
+  "h": 717.0,
+  "file": "freewill/card_snow.png"
+ },
+ "card_chicken": {
+  "w": 469.0,
+  "h": 717.0,
+  "file": "freewill/card_chicken.png"
+ },
+ "card_shovel": {
+  "w": 469.0,
+  "h": 717.0,
+  "file": "freewill/card_shovel.png"
+ },
+ "shed": {
+  "w": 1498.0,
+  "h": 1479.0,
+  "file": "freewill/shed.png"
+ },
+ "snack": {
+  "w": 1054.0,
+  "h": 1544.0,
+  "file": "freewill/snack.png"
+ }
+}
