@@ -67,6 +67,13 @@ best = max(cs, key=lambda c: (c[1][4] / (c[1][2] * c[1][3]) > 0.9, c[1][4]))
 out['j_explain']['sign'] = box(best[1])
 out['j_explain'].update({k: v for k, v in head_feet('j_explain', box(best[1])).items() if k == 'head'})
 
+# j_explain: the open palm (his hand on the image's left) = leftmost opaque point in the 45-65%
+# height band, moved in and up so a prop rests on the palm.
+rgb, a = load('j_explain'); h, w = a.shape
+y0, y1 = int(0.45 * h), int(0.65 * h)
+ys, xs = np.nonzero(a[y0:y1] > 128); i = xs.argmin()
+out['j_explain']['palm'] = [xs[i] + 70, ys[i] + y0 - 10]
+
 # j_shovel: the blade is the largest bright, saturated blue region (the jeans are darker).
 rgb, a = load('j_shovel')
 hsv = cv2.cvtColor(rgb.astype(np.uint8), cv2.COLOR_RGB2HSV).astype(np.int32)

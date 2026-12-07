@@ -11,6 +11,8 @@ import {TickleShort} from './tickle/Short';
 import {DUR as TDUR} from './tickle/timing';
 import {PisaShort} from './pisa/Short';
 import {DUR as PDUR} from './pisa/timing';
+import {FreeWillShort} from './freewill/Short';
+import {DUR as FWDUR} from './freewill/timing';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -18,6 +20,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="HurricaneShort" component={HurricaneShort} durationInFrames={Math.round(HDUR * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="TickleShort" component={TickleShort} durationInFrames={Math.round(TDUR * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="PisaShort" component={PisaShort} durationInFrames={Math.round(PDUR * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="FreeWillShort" component={FreeWillShort} durationInFrames={Math.round(FWDUR * FPS)} fps={FPS} width={1080} height={1920} />
     <Still id="PigeonThumb" component={PigeonThumb} width={1080} height={1920} />
     <Still id="HurricaneThumb" component={HurricaneThumb} width={1080} height={1920} />
     <Still id="TickleThumb" component={TickleThumb} width={1080} height={1920} />

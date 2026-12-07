@@ -74,6 +74,10 @@ export const K = {
    1242.0,
    387.0
   ],
+  "palm": [
+   82.0,
+   1032.0
+  ],
   "file": "freewill/j_explain.png"
  },
  "g_lean": {

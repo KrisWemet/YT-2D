@@ -185,8 +185,36 @@ def stage_beats():
     check(r.returncode == 0, "tsc --noEmit clean " + r.stdout[-300:])
 
 
+def stage_scene():
+    sc, sh, root = path("src/freewill/Scene.tsx"), path("src/freewill/Short.tsx"), open(path("src/Root.tsx")).read()
+    check(os.path.exists(sc) and os.path.exists(sh), "Scene.tsx and Short.tsx exist")
+    check('id="FreeWillShort"' in root and "Math.round(FWDUR * FPS)" in root.replace("FPS)", "FPS)"), "FreeWillShort registered with its DUR")
+    if not os.path.exists(sc):
+        return
+    s_ = open(sc).read()
+    check("const SNOW_SIDE = 'left'" in s_, "SNOW_SIDE = 'left'")
+    check(re.search(r"SHOVEL_HAND\s*=\s*'handL'", s_) is not None, "the shovel card goes under handL (Joe's left hand)")
+    check(re.search(r"TALKING_HALF\s*=\s*'left'", s_) is not None, "the talking half is the left half")
+    for txt in ["I KNOW WHAT I'M DOING", "I DON'T KNOW", "CHICKEN SHED.", "OBVIOUSLY.", "REASON", "I WAS HUNGRY",
+                "BECAUSE I WANTED TO", "DID YOU KNOW", "FREE WILL", "ISN'T REAL?"]:
+        check(txt in s_, f"text '{txt}' in the scene")
+    check("take1.mp3" in open(sh).read() if os.path.exists(sh) else False, "Short plays take1.mp3")
+    r = subprocess.run(["npx", "tsc", "--noEmit"], cwd=ROOT, capture_output=True, text=True)
+    check(r.returncode == 0, "tsc --noEmit clean " + r.stdout[-300:])
+    qa = path("out/qa-loop")
+    r = subprocess.run(["node", "scripts/stills.mjs", qa, "0.25", "FreeWillShort", "0", "47.59"], cwd=ROOT, capture_output=True, text=True)
+    a, b = path("out/qa-loop/t00000.png"), path("out/qa-loop/t47.59.png")
+    if r.returncode == 0 and os.path.exists(a) and os.path.exists(b):
+        import numpy as np
+        from PIL import Image
+        d = np.abs(np.asarray(Image.open(a).convert("RGB"), np.float32) - np.asarray(Image.open(b).convert("RGB"), np.float32)).mean()
+        check(d <= 1.5, f"last frame matches frame 0 (mean diff {d:.2f})")
+    else:
+        check(False, "loop stills rendered " + r.stderr[-300:])
+
+
 STAGES = {"setup": stage_setup, "factcheck": stage_factcheck, "voice": stage_voice, "pictures": stage_pictures,
-          "sprites": stage_sprites, "beats": stage_beats}
+          "sprites": stage_sprites, "beats": stage_beats, "scene": stage_scene}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in STAGES:
