@@ -145,8 +145,48 @@ def stage_sprites():
         check(j["handL"][0] < j["head"][0] < j["handR"][0], "j_slap: handL on the image's left, handR on its right")
 
 
+def stage_beats():
+    import wave
+    tp, bm, sx = path("src/freewill/timing.ts"), path("images/freewill/beats.md"), path("src/freewill/Sfx.tsx")
+    for f in [tp, bm, sx, path("images/freewill/sfx.py")]:
+        check(os.path.exists(f), f"{os.path.relpath(f, ROOT)} exists")
+    if not os.path.exists(tp):
+        return
+    src = open(tp).read()
+    check("export const FPS = 60;" in src and "export const VO_AT = 0.1;" in src, "FPS 60, VO_AT 0.1")
+    w = json.load(open(path("images/freewill/words.json")))
+    starts = [x["s"] + 0.1 for x in w["words"]]
+    ends = [x["e"] + 0.1 for x in w["words"]]
+    dur = float(re.search(r"export const DUR = ([\d.]+);", src).group(1))
+    check(ends[-1] + 0.8 <= dur <= ends[-1] + 2.0, f"DUR {dur} leaves 0.8-2 s after the last word ({ends[-1]:.2f})")
+    body = src[src.index("export const T"):]
+    pairs = re.findall(r"(\w+): ([\d.]+)", body)
+    check(len(pairs) >= 30, f"T has at least 30 keys ({len(pairs)})")
+    bad = [(k, v) for k, v in pairs if not k.startswith("l") or not k.endswith("End")
+           if min(abs(float(v) - s_) for s_ in starts) > 0.011]
+    check(not bad, f"every T word key is a word start + 0.1 ({bad})")
+    badl = [(k, v) for k, v in pairs if k.startswith("l") and k.endswith("End") and min(abs(float(v) - e) for e in ends) > 0.011]
+    check(not badl, f"every line end is a word end + 0.1 ({badl})")
+    for n in ["unzip", "sting", "crumple", "scribble", "cluck"]:
+        f = path(f"public/freewill/sfx/{n}.wav")
+        ok = os.path.exists(f)
+        if ok:
+            with wave.open(f) as wv:
+                ok = wv.getframerate() == 48000 and wv.getnchannels() == 1
+        check(ok, f"sfx {n}.wav, 48 kHz mono")
+    if os.path.exists(sx):
+        s2 = open(sx).read()
+        dbs = [float(d) for d in re.findall(r"db: (-?[\d.]+)", s2)]
+        check(dbs and all(-30 <= d <= -18 for d in dbs), f"cue levels within -30..-18 dB ({sorted(set(dbs))})")
+        for m in set(re.findall(r"([PF])\('(\w+)'\)", s2)):
+            f = path(("public/pigeon/sfx/" if m[0] == "P" else "public/freewill/sfx/") + m[1] + ".wav")
+            check(os.path.exists(f), f"cue file {os.path.relpath(f, ROOT)} exists")
+    r = subprocess.run(["npx", "tsc", "--noEmit"], cwd=ROOT, capture_output=True, text=True)
+    check(r.returncode == 0, "tsc --noEmit clean " + r.stdout[-300:])
+
+
 STAGES = {"setup": stage_setup, "factcheck": stage_factcheck, "voice": stage_voice, "pictures": stage_pictures,
-          "sprites": stage_sprites}
+          "sprites": stage_sprites, "beats": stage_beats}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in STAGES:
