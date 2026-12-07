@@ -239,11 +239,12 @@ def stage_render():
     check(-21 <= i_ <= -17, f"loudness {i_} LUFS in -21..-17")
     check(pk <= -1, f"true peak {pk} dBFS <= -1")
     import numpy as np
+    n = 270 * 480
     def grey(sel):
-        raw = subprocess.run(["ffmpeg", "-v", "error"] + sel + ["-i", f, "-frames:v", "1", "-vf", "scale=270:480,format=gray",
-                                                          "-f", "rawvideo", "-"], capture_output=True).stdout
+        raw = subprocess.run(["ffmpeg", "-v", "error"] + sel + ["-i", f, "-vf", "scale=270:480,format=gray", "-f", "rawvideo", "-"],
+                             capture_output=True).stdout
         return np.frombuffer(raw, np.uint8).astype(np.float32)
-    first, last = grey([]), grey(["-sseof", "-0.02"])
+    first, last = grey(["-t", "0.01"])[:n], grey(["-sseof", "-0.2"])[-n:]  # frame 0; the last frame of the final 0.2 s
     d = float(np.abs(first - last).mean()) if first.size == last.size == 270 * 480 else 999
     check(d <= 1.5, f"last video frame matches frame 0 (mean diff {d:.2f})")
 

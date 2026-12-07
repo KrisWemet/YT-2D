@@ -3,6 +3,8 @@
 export const FPS = 60;
 export const VO_AT = 0.1;
 export const DUR = 47.6;
+/** Whole-mix gain (voice and effects), dB: brings the mix to about -19 LUFS (the first render measured -16.5). */
+export const MIX_DB = -2.5;
 export const T = {
   // Doctors once split a patient's brain in two, and he started making things up without knowing it.
   doctors: 0.1, split: 0.82, brain1: 1.72, two: 2.28, making: 3.42, things: 3.82, knowing: 4.72, l1End: 5.34,

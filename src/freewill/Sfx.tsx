@@ -1,6 +1,6 @@
 import React from 'react';
 import {Audio, Sequence, staticFile} from 'remotion';
-import {FPS, T} from './timing';
+import {FPS, MIX_DB, T} from './timing';
 
 // One-shots: the earlier Shorts' procedural set (public/pigeon/sfx) plus this Short's own (public/freewill/sfx, images/freewill/sfx.py).
 type Cue = {f: string; at: number; db: number; dur?: number};
@@ -69,7 +69,7 @@ const CUES: Cue[] = [
   {f: P('stamp'), at: T.watching, db: -19},
   {f: P('whoosh'), at: END_AT - 0.05, db: -22},
 ];
-const db = (d: number) => 10 ** (d / 20);
+const db = (d: number) => 10 ** ((d + MIX_DB) / 20);
 
 export const FreeWillSfx: React.FC = () => (
   <>
